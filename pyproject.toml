@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "conversation-git"
+version = "0.1.0"
+description = "A local execution core for conversation-driven code state management."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "OpenAI Codex" }
+]
+dependencies = []
+
+[project.scripts]
+conversation-git = "conversation_git.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/conversation_git"]
