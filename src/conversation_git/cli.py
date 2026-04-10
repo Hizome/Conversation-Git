@@ -18,6 +18,13 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers.add_parser("status")
     subparsers.add_parser("log")
 
+    bind_session = subparsers.add_parser("bind-session")
+    bind_session.add_argument("frontend")
+    bind_session.add_argument("conversation_id")
+
+    set_message_ref = subparsers.add_parser("set-message-ref")
+    set_message_ref.add_argument("message_ref")
+
     snapshot = subparsers.add_parser("snapshot")
     snapshot.add_argument("name")
     snapshot.add_argument("--note")
@@ -64,6 +71,10 @@ def dispatch(engine: ConversationGit, args: argparse.Namespace) -> dict[str, Any
         return engine.status()
     if args.command == "log":
         return engine.log()
+    if args.command == "bind-session":
+        return engine.bind_session(args.frontend, args.conversation_id)
+    if args.command == "set-message-ref":
+        return engine.set_message_ref(args.message_ref)
     if args.command == "snapshot":
         return engine.snapshot(args.name, note=args.note, message_ref=args.message_ref)
     if args.command == "restore":

@@ -14,6 +14,9 @@ class SessionState:
     repo_root: str
     active_line: str = "mainline"
     active_node: str | None = None
+    frontend: str | None = None
+    conversation_id: str | None = None
+    current_message_ref: str | None = None
     created_at: str = field(default_factory=utc_now)
     updated_at: str = field(default_factory=utc_now)
 

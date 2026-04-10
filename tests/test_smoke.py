@@ -52,13 +52,22 @@ class SmokeTest(unittest.TestCase):
             init_result = run_cli(repo, "init")
             self.assertTrue(init_result["ok"])
 
+            bind_result = run_cli(repo, "bind-session", "codex", "thread-123")
+            self.assertTrue(bind_result["ok"])
+
+            message_result = run_cli(repo, "set-message-ref", "turn-18")
+            self.assertTrue(message_result["ok"])
+
             (repo / "hello.txt").write_text("hello world\n", encoding="utf-8")
             snap_result = run_cli(repo, "snapshot", "a1")
             self.assertTrue(snap_result["ok"])
             self.assertEqual(snap_result["state"]["active_node"], "a1")
+            self.assertEqual(snap_result["state"]["message_ref"], "turn-18")
+            self.assertEqual(snap_result["state"]["frontend"], "codex")
 
             status_result = run_cli(repo, "status")
             self.assertEqual(status_result["state"]["active_node"], "a1")
+            self.assertEqual(status_result["state"]["conversation_id"], "thread-123")
 
 
 if __name__ == "__main__":
